@@ -31,9 +31,14 @@ pip install -r src/requirements.txt
 # 0) 仅对缺失类别补生成示例图占位卡（已就位的官方数字图解 ZERO~TEN.jpg 会自动保留）
 python src/make_examples.py
 
-# 1) 采集自建样本（数字键选类别，空格保存，同时生成 PascalVOC XML；可用 LabelImg 复核）
+# 1) 采集自建样本（1~9、0、- 选 11 类，a/d 循环切换，空格保存，同时生成 PascalVOC XML；可用 LabelImg 复核）
 python src/capture.py --collector P01 --scene simple
 python src/capture.py --collector P01 --scene complex
+python src/capture.py --collector P02 --scene simple   # 协助者出镜，满足「≥2 位采集者」
+
+# 1.5) 采集进度与质量自检（刷新 dataset/采集进度表.md 与 results/dataset_progress.csv）
+python src/check_dataset.py
+python src/check_dataset.py --strict                   # 未达每类 150 张时返回非 0
 
 # 2) 传统方法（任务书两类方法之一）：HOG + LBP + SVM
 python src/train_traditional.py
@@ -79,6 +84,7 @@ YOLO 同样是 CNN 系深度学习，可作第三种实现或手部定位前端�
 - `results/cnn_history.csv` / `cnn_history.png`：训练损失与验证准确率曲线；`results/confusion_matrix.csv`：测试集混淆矩阵。
 - `results/method_comparison.csv`、`docs/两类方法对比实验报告.md`：由 `evaluate_compare.py` 生成的两类方法对比表与实验报告主体。
 - `results/recognition_log.csv`：每次稳定识别的时间、类别、朗读文本与置信度。
+- `dataset/采集进度表.md`、`results/dataset_progress.csv`：各类已采数量、距 150 张差额、simple/complex 分布、采集者数与 XML 校验结果（由 `check_dataset.py` 生成）。
 - `dataset/examples/<类别ID>.jpg`：该词条的标准示例图（数字 0-10 为官方数字图解，统一 600×840）。
 
 ## 6. 词表与输出映射

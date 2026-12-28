@@ -26,9 +26,11 @@
 ## 3. 快速开始
 
 ```bash
+conda activate <你的环境>              # 已装好的 Anaconda 环境
 pip install -r src/requirements.txt
-python src/make_examples.py          # 生成标准示例图占位卡
-python src/capture.py --collector P01 --scene simple
+python src/make_examples.py          # 仅为缺失类别补占位卡（官方数字图解会保留）
+python src/capture.py --collector P01 --scene simple    # 采集，1~9/0/- 选 11 类，a/d 切换
+python src/check_dataset.py          # 刷新 dataset/采集进度表.md（每类 ≥150 张自检）
 python src/train_traditional.py      # 传统方法：HOG+LBP+SVM
 python src/train_cnn.py --arch mobilenet --epochs 30   # 深度学习：CNN/迁移学习
 python src/evaluate_compare.py       # 两类方法对比表与实验报告
