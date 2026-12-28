@@ -5,7 +5,7 @@
   dataset/yolo/labels/{train,val,test}/   YOLO txt：cls cx cy w h（归一化）
   dataset/yolo/data.yaml                  Ultralytics 数据集配置
 
-类别即 6 个手势（ONE/TWO/THREE/OK/VICTORY/STOP），bbox 即 LabelImg 标注的手部框，
+类别即 config.CLASSES 中的 11 个数字手势（ZERO～TEN），bbox 即 LabelImg 标注的手部框，
 训练出的 YOLO 检测器可一步输出「手部框 + 手势类别 + 置信度」。
 
 用法：python src/voc_to_yolo.py

@@ -18,7 +18,7 @@ pip install -r src/requirements.txt
 在项目根目录 `shouyushujuji/` 下执行：
 
 ```bash
-# 0) 生成标准示例图占位卡（正式交付前替换为真实标准图）
+# 0) 仅对缺失类别补生成示例图占位卡（已就位的官方数字图解 ZERO~TEN.jpg 会自动保留）
 python src/make_examples.py
 
 # 1) 采集自建样本（数字键选类别，空格保存，同时生成 PascalVOC XML；可用 LabelImg 复核）
@@ -69,7 +69,7 @@ YOLO 同样是 CNN 系深度学习，可作第三种实现或手部定位前端�
 - `results/cnn_history.csv` / `cnn_history.png`：训练损失与验证准确率曲线；`results/confusion_matrix.csv`：测试集混淆矩阵。
 - `results/method_comparison.csv`、`docs/两类方法对比实验报告.md`：由 `evaluate_compare.py` 生成的两类方法对比表与实验报告主体。
 - `results/recognition_log.csv`：每次稳定识别的时间、类别、朗读文本与置信度。
-- `dataset/examples/<类别ID>.jpg`：该词条的标准示例图（占位卡待替换）。
+- `dataset/examples/<类别ID>.jpg`：该词条的标准示例图（数字 0-10 为官方数字图解，统一 600×840）。
 
 ## 6. 词表与输出映射
 
@@ -80,7 +80,7 @@ YOLO 同样是 CNN 系深度学习，可作第三种实现或手部定位前端�
 
 ## 7. 已知待办
 
-1. 类别清单为建议稿（`docs/一期类别清单与采集方案.md`），最终以指导教师确认为准。
+1. 一期词表已确认为数字 0-10 共 11 类（`docs/一期类别清单与采集方案.md`），`OK`/`VICTORY`/`STOP` 作为可选扩展保留。
 2. `capture.py` 生成的是中央取景框 bbox，建议用 LabelImg 复核手部框后再训练；使用 YOLO 检测路线时框质量直接影响效果。
-3. 标准示例图目前是占位卡，需替换为官方图示或按规范拍摄的标准手势照片。
+3. 标准示例图（数字 0-10）已替换为官方数字图解；如扩展新类别，需补对应示例图。
 4. 数据集划分采用按采集批次分组，防止同批次连续帧跨集泄漏。

@@ -1,12 +1,17 @@
 /* 简化版前端交互：实时结果轮询、词表预览、TTS 控制、识别记录。
    未连接后端时自动进入演示模式，便于单独查看页面布局。 */
 const DEMO_CLASSES = [
+  {id:'ZERO', name:'数字 0', speak:'零', meaning:'数字 0：表示没有或起点，用于计数、编号与占位。', example:'/examples/ZERO.jpg'},
   {id:'ONE', name:'数字 1', speak:'一', meaning:'数字 1：表示数量一，用于计数、排序或回答数量问题。', example:'/examples/ONE.jpg'},
   {id:'TWO', name:'数字 2', speak:'二', meaning:'数字 2：表示数量二，用于计数、排序或回答数量问题。', example:'/examples/TWO.jpg'},
   {id:'THREE', name:'数字 3', speak:'三', meaning:'数字 3：表示数量三，用于计数、排序或回答数量问题。', example:'/examples/THREE.jpg'},
-  {id:'OK', name:'好 / 同意（OK）', speak:'好', meaning:'好 / 同意：表示认可、完成、没问题，可作肯定回应。', example:'/examples/OK.jpg'},
-  {id:'VICTORY', name:'胜利', speak:'胜利', meaning:'胜利 / 成功：表示赢、成功或庆祝，也常作加油示意。', example:'/examples/VICTORY.jpg'},
-  {id:'STOP', name:'暂停', speak:'暂停', meaning:'暂停 / 停止：表示让当前动作或活动暂时停下。', example:'/examples/STOP.jpg'}
+  {id:'FOUR', name:'数字 4', speak:'四', meaning:'数字 4：表示数量四，用于计数、排序或回答数量问题。', example:'/examples/FOUR.jpg'},
+  {id:'FIVE', name:'数字 5', speak:'五', meaning:'数字 5：表示数量五，用于计数、排序或回答数量问题。', example:'/examples/FIVE.jpg'},
+  {id:'SIX', name:'数字 6', speak:'六', meaning:'数字 6：表示数量六，用于计数、排序或回答数量问题。', example:'/examples/SIX.jpg'},
+  {id:'SEVEN', name:'数字 7', speak:'七', meaning:'数字 7：表示数量七，用于计数、排序或回答数量问题。', example:'/examples/SEVEN.jpg'},
+  {id:'EIGHT', name:'数字 8', speak:'八', meaning:'数字 8：表示数量八，用于计数、排序或回答数量问题。', example:'/examples/EIGHT.jpg'},
+  {id:'NINE', name:'数字 9', speak:'九', meaning:'数字 9：表示数量九，用于计数、排序或回答数量问题。', example:'/examples/NINE.jpg'},
+  {id:'TEN', name:'数字 10', speak:'十', meaning:'数字 10：表示数量十，也可表示满分或完整。', example:'/examples/TEN.jpg'}
 ];
 
 let online = false;

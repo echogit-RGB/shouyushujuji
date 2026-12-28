@@ -1,7 +1,7 @@
 """生成「标准示例图」占位卡，保证简化版界面开箱可运行。
 
-占位卡明确标注「待替换」：正式交付前，请用《国家通用手语常用词表》
-官方图示或按采集规范拍摄的标准手势照片，覆盖 dataset/examples/<类别ID>.jpg。
+已存在的示例图（如官方数字图解 dataset/examples/ZERO~TEN.jpg）会被保留，
+只对缺失的类别补生成占位卡。占位卡明确标注「待替换」。
 
 用法：python src/make_examples.py
 """
@@ -41,6 +41,10 @@ def main():
     EXAMPLE_DIR.mkdir(parents=True, exist_ok=True)
     f_title, f_body, f_note = font(30), font(17), font(14)
     for cls in CLASSES:
+        out = EXAMPLE_DIR / (cls + ".jpg")
+        if out.exists():
+            print("已存在，保留", out)
+            continue
         img = Image.new("RGB", (W, H), (238, 244, 252))
         d = ImageDraw.Draw(img)
         d.rectangle((0, 0, W, 6), fill=(32, 62, 108))
@@ -54,10 +58,9 @@ def main():
         d.text((30, 162), "标准示例图（占位，待替换）", font=f_note, fill=(190, 70, 40))
         d.text((30, 184), "官方图示 / 自采标准图 → examples/%s.jpg" % cls,
                font=font(11), fill=(130, 140, 155))
-        out = EXAMPLE_DIR / (cls + ".jpg")
         img.save(out, quality=90)
         print("已生成", out)
-    print("提示：正式交付前请用真实标准示例图覆盖上述文件。")
+    print("完成：缺失的类别已补占位卡，已有示例图保持不变。")
 
 
 if __name__ == "__main__":
