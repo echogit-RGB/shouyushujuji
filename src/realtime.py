@@ -141,17 +141,15 @@ def draw_overlay(frame_bgr, cls, conf, fps, stable, box):
     return cv2.cvtColor(np.asarray(img), cv2.COLOR_RGB2BGR)
 
 
-def cnn_predict_fn(ckpt_path, device):
+def cnn_predict_fn(ckpt_path, device, arch="mobilenet"):
     state = torch.load(ckpt_path, map_location=device)
     names = state.get("classes", CLASSES)
-    model = build_model(len(names), pretrained=False).to(device)
+    arch = state.get("arch", arch)
+    model = build_model(len(names), pretrained=False, arch=arch).to(device)
     model.load_state_dict(state["state_dict"])
     model.eval()
-    tf = transforms.Compose([
-        transforms.Resize((IMG_SIZE, IMG_SIZE)),
-        transforms.ToTensor(),
-        transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),
-    ])
+    from models import normalize_transform
+    tf = normalize_transform()
 
     def predict(crop_rgb):
         x = tf(crop_rgb).unsqueeze(0).to(device)
@@ -179,7 +177,8 @@ def traditional_predict_fn(pkl_path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", choices=["cnn", "traditional"], default="cnn")
+    ap.add_argument("--model", choices=["cnn", "traditional", "yolo"], default="cnn")
+    ap.add_argument("--arch", default="mobilenet", help="CNN 权重架构（mobilenet/simple_cnn/resnet18）")
     ap.add_argument("--tts", choices=["auto", "edge", "off"], default="auto",
                     help="auto=本机离线 TTS；edge=在线中文语音；off=静音")
     ap.add_argument("--camera", type=int, default=CAMERA_ID)
@@ -187,10 +186,18 @@ def main():
     args = ap.parse_args()
 
     if args.model == "cnn":
-        ckpt = MODEL_DIR / "cnn_mobilenet.pth"
+        ckpt = MODEL_DIR / ("cnn_%s.pth" % args.arch)
         if not ckpt.exists():
-            raise FileNotFoundError("未找到模型，请先运行 python src/train_cnn.py")
-        predict = cnn_predict_fn(ckpt, torch.device("cuda" if torch.cuda.is_available() else "cpu"))
+            raise FileNotFoundError("未找到模型 %s，请先运行 python src/train_cnn.py --arch %s"
+                                   % (ckpt, args.arch))
+        predict = cnn_predict_fn(ckpt, torch.device("cuda" if torch.cuda.is_available() else "cpu"),
+                                 arch=args.arch)
+    elif args.model == "yolo":
+        yolo_pt = MODEL_DIR / "yolo_gesture.pt"
+        if not yolo_pt.exists():
+            raise FileNotFoundError("未找到 YOLO 权重，请先运行 python src/train_yolo.py")
+        from train_yolo import yolo_predict_fn
+        predict = yolo_predict_fn(yolo_pt)
     else:
         pkl = MODEL_DIR / "traditional.pkl"
         if not pkl.exists():

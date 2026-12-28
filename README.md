@@ -18,8 +18,9 @@
 - `dataset/raw/<类别名>/`：原始静态手势图像，尺寸一致，建议 640×480 或以上。
 - `dataset/annotations/`：LabelImg 生成的 PascalVOC XML 类别标签文件（与原始图像一一对应）。
 - `dataset/examples/<类别ID>.jpg`：该词条的标准示例图（当前为占位卡，待替换为官方图示或自采标准图）。
-- `src/`：识别模型训练、TTS 播报、实时演示与示例图生成代码。
-- `docs/`：类别清单与采集方案、简化版功能规格、公开数据集调研与使用说明。
+- `src/`：两类方法训练与对比、TTS 播报、桌面实时演示、Web 服务端、示例图生成、YOLO 可选路线。
+- `web/`：前端交互页面（`index.html` / `style.css` / `app.js`）。
+- `docs/`：类别清单与采集方案、简化版功能规格、两类方法对比实验报告、YOLO 方案评估、前端页面说明、公开数据集调研。
 - `models/`、`results/`：模型权重与实验结果（大文件默认不入库）。
 
 ## 3. 快速开始
@@ -28,12 +29,19 @@
 pip install -r src/requirements.txt
 python src/make_examples.py          # 生成标准示例图占位卡
 python src/capture.py --collector P01 --scene simple
-python src/train_traditional.py
-python src/train_cnn.py --epochs 20
-python src/realtime.py --model cnn   # 识别 → 朗读 → 示例图 + 词义
+python src/train_traditional.py      # 传统方法：HOG+LBP+SVM
+python src/train_cnn.py --arch mobilenet --epochs 30   # 深度学习：CNN/迁移学习
+python src/evaluate_compare.py       # 两类方法对比表与实验报告
+python src/realtime.py --model cnn   # 桌面版：识别 → 朗读 → 示例图 + 词义
+python src/server.py                 # Web 版：http://127.0.0.1:5000
 ```
 
-详见 `src/README.md`。
+详见 `src/README.md` 与 `docs/前端交互页面说明.md`。
+
+## 3.1 深度学习方法与可选 YOLO（对应任务书 40 分项）
+
+1. `src/models.py` 提供 3 种 CNN 实现：自设计 `SimpleCNN`、`MobileNetV3-Small` 迁移学习（默认）、`ResNet-18` 迁移学习，用 `--arch` 切换；训练脚本输出训练曲线、混淆矩阵、准确率/单帧耗时/模型大小/参数量，`src/evaluate_compare.py` 汇总「传统方法 vs CNN」对比表与实验报告。
+2. YOLO **可以用**：`src/voc_to_yolo.py` 把 LabelImg 标注转为 YOLO 格式，`src/train_yolo.py` 训练 `yolo11n.pt`/`yolo26n.pt` 检测器，一次推理输出手部框 + 手势类别 + 置信度，复杂背景更鲁棒、与标注体系天然对齐、预训练收敛快。它属于 CNN 系深度学习，可作第三种实现或加分增强，**不替代**任务书的两类方法对比；许可 AGPL-3.0。利弊与落地顺序见 `docs/YOLO 方案评估.md`。
 
 ## 4. 采集规范（对齐课程任务书）
 

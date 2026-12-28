@@ -17,6 +17,11 @@ venv/
 dataset/raw/*/*.jpg
 dataset/raw/*/*.png
 
+# YOLO 可选路线生成的中间数据与训练输出
+dataset/yolo/
+dataset/yolo_cls/
+results/yolo_runs/
+
 # OS / IDE
 .DS_Store
 Thumbs.db

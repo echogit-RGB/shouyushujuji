@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>手语实时识别 · 简化版交互平台</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">手</div>
+      <div>
+        <h1>手语实时识别与朗读</h1>
+        <p>识别手势 → 朗读数字或词 → 显示标准示例图与词义</p>
+      </div>
+    </div>
+    <div class="status" id="status">
+      <span class="chip" id="chipConn">连接中…</span>
+      <span class="chip" id="chipModel">模型 —</span>
+      <span class="chip" id="chipFps">— FPS</span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card video-card">
+      <div class="card-head">
+        <h2>实时摄像头画面</h2>
+        <div class="selects">
+          <label>识别模型
+            <select id="modelSel">
+              <option value="cnn">CNN / 迁移学习</option>
+              <option value="traditional">传统方法 HOG+SVM</option>
+              <option value="yolo">YOLO（可选）</option>
+            </select>
+          </label>
+          <label>CNN 架构
+            <select id="archSel">
+              <option value="mobilenet">MobileNetV3-Small</option>
+              <option value="simple_cnn">自设计 SimpleCNN</option>
+              <option value="resnet18">ResNet-18</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="video-wrap">
+        <img id="video" alt="摄像头实时画面">
+        <div id="videoFallback" class="video-fallback hidden">
+          <div class="fallback-icon">◉</div>
+          <p>未连接后端，当前为<strong>演示模式</strong></p>
+          <small>启动 <code>python src/server.py</code> 后刷新页面即可看到摄像头画面</small>
+        </div>
+        <div class="video-badge" id="videoBadge">等待稳定手势…</div>
+      </div>
+      <div class="controls">
+        <div class="seg" id="ttsSeg">
+          <button data-mode="backend" class="active">后端离线语音</button>
+          <button data-mode="browser">浏览器语音</button>
+          <button data-mode="off">静音</button>
+        </div>
+        <button class="btn primary" id="replayBtn">重播当前词条</button>
+      </div>
+    </section>
+
+    <aside class="card result-card">
+      <div class="card-head"><h2>识别结果</h2><span class="live-dot" id="liveDot"></span></div>
+      <div class="result-main">
+        <div class="result-name" id="resultName">等待稳定手势…</div>
+        <div class="result-speak" id="resultSpeak">朗读文本：—</div>
+      </div>
+      <div class="conf-row">
+        <span>置信度</span>
+        <div class="bar"><div class="bar-fill" id="confBar"></div></div>
+        <b id="confText">0%</b>
+      </div>
+
+      <div class="section-title">标准示例图</div>
+      <div class="example-box">
+        <img id="exampleImg" alt="标准示例图">
+        <div class="example-hint" id="exampleHint">将手放入画面中央取景框并保持</div>
+      </div>
+
+      <div class="section-title">该词意思</div>
+      <p class="meaning" id="meaning">识别到手势后，这里会显示该数字或词的中文含义，并同步展示标准示例图。</p>
+
+      <div class="meta">
+        <div><span>识别状态</span><b id="metaStable">—</b></div>
+        <div><span>帧率</span><b id="metaFps">—</b></div>
+        <div><span>更新时间</span><b id="metaTime">—</b></div>
+      </div>
+    </aside>
+
+    <section class="card vocab-card">
+      <div class="card-head"><h2>词表（点击查看示例图与词义）</h2><span class="hint" id="vocabHint"></span></div>
+      <div class="chips" id="chips"></div>
+    </section>
+
+    <section class="card history-card">
+      <div class="card-head"><h2>识别记录</h2><span class="hint">最近 20 条 · results/recognition_log.csv</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>时间</th><th>识别类别</th><th>朗读文本</th><th>置信度</th></tr></thead>
+          <tbody id="logBody"><tr><td colspan="4" class="empty">暂无记录</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer>计算机视觉课程项目 · 简化版：识别 → TTS 朗读 → 标准示例图 + 词义</footer>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
