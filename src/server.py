@@ -199,7 +199,7 @@ def index():
     return send_from_directory(WEB_DIR, "index.html")
 
 
-@app.route("/app.css")
+@app.route("/style.css")
 def css():
     return send_from_directory(WEB_DIR, "style.css")
 
