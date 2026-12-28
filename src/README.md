@@ -5,8 +5,18 @@
 硬件已确认：i7-14650HX、16 GB RAM、RTX 4060 Laptop GPU 8 GB（Windows）。
 
 ```bash
+# 方式一：已装好的 Anaconda 环境（推荐，先激活再装依赖）
+conda activate <你的环境名>          # 建议 Python 3.10 / 3.11
+pip install -r src/requirements.txt
+
+# 方式二：新建一个 Anaconda 环境
+conda create -n sign python=3.11 -y
+conda activate sign
 pip install -r src/requirements.txt
 ```
+
+- 激活后先确认解释器指向该环境：`python -c "import sys; print(sys.executable)"`，应显示 `...\anaconda3\envs\<环境名>\python.exe`；在 VSCode/PyCharm 中也要把解释器切到这个环境。
+- 用 Anaconda 时优先 `pip install` 装本项目的包（OpenCV、PyTorch、Flask 等），不要用 `conda install` 混装，避免与 `numpy`/`pyttsx3` 版本冲突；若 `pip` 报 SSL 或超时，可使用国内镜像：`pip install -r src/requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple`。
 
 - `pyttsx3` 调用本机离线语音引擎（Windows SAPI5），无需联网；若系统缺少中文语音包，朗读可能无声，可在「设置 → 时间和语言 → 语言」添加中文语音，或改用 `--tts edge`（需取消 `requirements.txt` 中 `edge-tts`、`pygame` 的注释并安装，使用在线中文语音）或前端的「浏览器语音」。
 - 中文界面文字用 Pillow 渲染，字体优先取 `C:/Windows/Fonts/msyh.ttc`。
